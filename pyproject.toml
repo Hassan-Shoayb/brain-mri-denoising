@@ -1,0 +1,35 @@
+[project]
+name = "mri-denoising"
+version = "0.1.0"
+description = "Research software for evaluating noise reduction and anatomical detail preservation in brain MRI"
+authors = [{ name = "Shaibu Hassan" }]
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "matplotlib>=3.9,<4",
+    "nibabel>=5.3,<6",
+    "numpy>=2,<3",
+    "pandas>=2.2,<4",
+    "pyyaml>=6,<7",
+    "scikit-image>=0.24,<1",
+    "scipy>=1.14,<2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8,<10",
+    "ruff>=0.11,<1",
+]
+
+[build-system]
+requires = ["uv_build==0.11.21"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers"
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

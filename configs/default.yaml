@@ -1,0 +1,11 @@
+# Resolve these paths from the repository root, regardless of the working directory.
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  results: results
+
+random_seed: 42  # Provisional
+
+logging:
+  level: INFO
+  format: "%(levelname)s %(name)s %(message)s"
