@@ -1,0 +1,140 @@
+# Milestone 3B design specification. No runner reads this file.
+protocol:
+  revision: 1
+  status: pending_supervisor_review
+  execution_authorised: false
+  primary_question: RQ2
+  hypotheses: {H1: untested, H2: untested, H3: untested}
+  software: {scipy: "1.17.1", scikit-image: "0.26.0", numpy: "2.4.6"}
+
+dataset:
+  source: BrainWeb
+  phantom: original_normal
+  sequence: T1_weighted_ICBM_magnitude
+  rf_percent: 0
+  reference_noise_percent: 0
+  input_noise_percent: [1, 3, 5, 7, 9]
+  checksums: configs/brainweb_sha256.json
+  model: phantom_1.0mm_normal_crisp.mnc.gz
+  shape_zyx: [181, 217, 181]
+  spacing_mm: [1, 1, 1]
+  orientation: [S, A, R]
+
+processing:
+  input: noisy_slice_only
+  axial_axis: 0
+  independent_2d_slices: 181
+  geometry: native
+  intensities: decoded_float64
+  normalisation: none
+
+# Each cell uses its column's settings. Only "fixed" and "variants" hold API keywords.
+methods:
+  unfiltered:
+    operation: identity
+    variants: {U: {}}
+  gaussian:
+    api: scipy.ndimage.gaussian_filter
+    fixed: {order: 0, truncate: 4.0, mode: reflect}
+    variants:
+      G1: {sigma: 0.5}
+      G2: {sigma: 1.0}
+  median:
+    api: scipy.ndimage.median_filter
+    fixed: {mode: reflect, origin: 0}
+    variants:
+      M1: {size: [3, 3]}
+      M2: {size: [5, 5]}
+  nlm:
+    api: skimage.restoration.denoise_nl_means
+    fixed:
+      patch_size: 5
+      patch_distance: 6
+      fast_mode: true
+      sigma: 0
+      preserve_range: true
+      channel_axis: null
+    variants:
+      N1: {h: 20}
+      N2: {h: 40}
+    internal_padding: numpy_reflect  # Library behaviour, no mode argument.
+
+# Row key = noise percent. Values are stable evaluation IDs, not run order.
+matrix:
+  1: {U: n01-U, G1: n01-G1, G2: n01-G2, M1: n01-M1, M2: n01-M2, N1: n01-N1, N2: n01-N2}
+  3: {U: n03-U, G1: n03-G1, G2: n03-G2, M1: n03-M1, M2: n03-M2, N1: n03-N1, N2: n03-N2}
+  5: {U: n05-U, G1: n05-G1, G2: n05-G2, M1: n05-M1, M2: n05-M2, N1: n05-N1, N2: n05-N2}
+  7: {U: n07-U, G1: n07-G1, G2: n07-G2, M1: n07-M1, M2: n07-M2, N1: n07-N1, N2: n07-N2}
+  9: {U: n09-U, G1: n09-G1, G2: n09-G2, M1: n09-M1, M2: n09-M2, N1: n09-N1, N2: n09-N2}
+expected_cells: {control: 5, filtered: 30, total: 35}
+
+regions:
+  archive: data/processed/regions/regions.npz
+  gm_label: 2
+  wm_label: 3
+  connectivity: axial_four
+  pair_order: [gm, wm]
+  expected_voxels: {gm: 902912, wm: 674777, combined: 1577689, boundary: 353769, non_interface: 1223920}
+  expected_pairs: 255513
+  slices_with_boundary: 144
+  slices_without_boundary: 37
+
+evaluation:
+  primary: combined
+  secondary: whole_volume
+  data_range: full_decoded_reference_max_minus_min
+  pooling: all_eligible_elements_per_cell
+  retain_per_slice: true
+  empty_region: "NA"
+  psnr:
+    mse: pooled_unique_voxels
+    zero_mse_db: "+inf"
+  ssim:
+    api: skimage.metrics.structural_similarity
+    input: complete_axial_slices
+    kwargs:
+      gaussian_weights: true
+      sigma: 1.5
+      win_size: null  # Derived by the locked library.
+      use_sample_covariance: false
+      K1: 0.01
+      K2: 0.03
+      data_range: L  # Symbol defined by evaluation.data_range.
+      full: true
+      channel_axis: null
+    effective_window: [11, 11]
+    exclude_perimeter_pixels: 5
+    pool: valid_centres_in_region
+  boundary_mae: {region: boundary, unit_of_analysis: unique_voxel}
+  non_interface_mae: {region: non_interface, unit_of_analysis: unique_voxel}
+  contrast:
+    unit_of_analysis: unique_pair
+    direction: wm_minus_gm
+    difference: evaluated_minus_reference
+    boundary_contrast_error: mean_absolute_difference
+    signed_boundary_contrast_bias: mean_signed_difference
+
+runtime:
+  scope: cpu_wall_seconds_per_filtered_cell_full_volume
+  exclude: [loading, saving, plotting, metrics]
+  untimed_warmups: 1
+  timed_repetitions: 3
+  report: median
+  control: "NA"
+  record: [hardware, operating_system, python, dependency_versions, threads, workers, execution_order, system_load]
+
+comparison:
+  analysis: descriptive_single_phantom
+  control: U
+  delta: filtered_minus_same_noise_control
+  measures: [psnr, ssim, boundary_contrast_error, boundary_mae, non_interface_mae]
+  directions: [decrease, tie, increase]
+  # Proposed numerical equality rule for review, applied before rounding.
+  tie: {rule: max_absolute_or_relative, atol: 1.0e-12, rtol: 1.0e-12}
+  missing_measurement: {delta: "NA", direction: "NA"}
+  both_psnr_positive_infinity: {delta: "NA", direction: tie}
+  trade_off:
+    require_increase: boundary_contrast_error
+    also_require_any_increase: [psnr, ssim]
+    assess_separately: [primary, secondary]
+  retain_all_cells: true

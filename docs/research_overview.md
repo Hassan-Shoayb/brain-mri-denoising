@@ -12,20 +12,18 @@ may miss local differences at this interface. This study asks whether
 changes in conventional image-quality scores consistently agree with
 changes in GM–WM boundary preservation.
 
-## Provisional objectives
+## Objectives and research questions
 
-1. Compare classical denoising methods on simulated T1-weighted brain MRI.
-2. Examine whether improvements in image-quality scores coincide with smaller
-   errors at GM–WM boundaries.
-3. Describe processing time and inspect where residual image errors occur.
+Compare reconstruction quality across noise levels, examine whether
+conventional scores track GM–WM boundary fidelity, and describe the
+effect of changing strength within each method.
 
-## Provisional research questions
+- **RQ1** — How do Gaussian filtering, median filtering and non-local means compare in reconstruction quality across different MRI noise levels?
+- **RQ2 (primary)** — Do improvements in PSNR and SSIM consistently correspond to improved grey–white matter boundary fidelity?
+- **RQ3** — How does filtering strength influence the relationship between noise reduction and boundary preservation?
 
-- How do the proposed methods compare in noise reduction and preservation of
-  the GM–WM boundary?
-- When PSNR or SSIM improves, does error at the GM–WM boundary also decrease?
-- How do the methods differ in processing time and the spatial distribution
-  of residual errors?
+The [protocol](experimental_protocol.md) records three untested hypotheses
+and the proposed descriptive comparisons.
 
 ## Approved dataset for Milestone 2
 
@@ -56,18 +54,25 @@ validation. The labels define region membership independently of MRI
 intensities. The noise-free T1 image provides the anatomical backdrop for
 inspection.
 
-## Proposed algorithms and evaluation
+## Proposed evaluation
 
-The candidate methods are Gaussian filtering, median filtering and non-local
-means filtering.
+Each noisy volume supplies an unchanged control and six filtered versions
+in the [planned matrix](../configs/experiment.yaml). The two strengths
+per method are fixed before evaluation. Filters receive only the noisy
+axial slice and their settings. Labels and the reference are reserved for
+evaluation.
 
-| Evaluation measure or activity | Question it would address |
+| Measure | What it describes |
 | --- | --- |
-| Peak signal-to-noise ratio (PSNR) | How large is the overall intensity error relative to the signal range? |
-| Structural similarity index (SSIM) | How similar is image structure to the reference? |
-| GM–WM boundary error | How large are errors at eligible GM–WM contacts? |
-| Processing time | How long does each method take under comparable conditions? |
-| Visual error analysis | Where are differences from the reference visible? |
+| Peak signal-to-noise ratio (PSNR) and structural similarity (SSIM) | Reconstruction quality in combined GM and WM, with whole-image scores reported separately |
+| Boundary and non-interface mean absolute error | Intensity mismatch at distinct voxels in each region |
+| Boundary contrast error and signed bias | Magnitude and direction of the change in WM minus GM intensity across each direct contact relative to the reference |
+| CPU wall-clock time | Time required to filter the full volume, excluding evaluation and file operations |
+
+The analysis pairs each filtered cell with its own noise-level control.
+A quality score increase alongside greater boundary contrast error would
+indicate a potential trade-off. The two quality scores are assessed
+separately.
 
 ## Scientific limitations
 
@@ -83,9 +88,8 @@ means filtering.
 
 Research in progress — project foundation established. Experimental evaluation pending.
 
-The supervisor approved the software foundation and
-[dataset validation](dataset_validation.md). All six dataset inspection
-figures have been reviewed. Milestone 3A authorises anatomical region
-construction, validation and inspection. The literature review continues.
-Future metrics and their aggregation remain provisional. See the
-[decision log](decision_log.md) for the scope of each approval.
+The supervisor approved the foundation, [dataset validation](dataset_validation.md)
+and [anatomical regions](anatomical_regions.md). All 13 inspection figures
+have been reviewed. The Milestone 3B protocol awaits supervisor review.
+The literature review continues. See the [decision log](decision_log.md)
+for the scope of each approval.

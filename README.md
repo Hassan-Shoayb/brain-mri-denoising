@@ -8,11 +8,25 @@ This project asks whether better image-quality scores consistently coincide
 with better preservation of the boundary between grey matter (GM) and white
 matter (WM) in simulated brain MRI.
 
-## Milestone 3A — Anatomical evaluation regions
+## Milestone 3B — Experimental protocol awaiting supervisor review
 
-The supervisor approved Milestones 1 and 2. All six dataset inspection
-figures have been reviewed. Milestone 3A covers region construction,
-technical validation and visual inspection only.
+The [experimental protocol](docs/experimental_protocol.md) and
+[machine-readable design](configs/experiment.yaml) specify a paired
+comparison at 1%, 3%, 5%, 7% and 9% noise. Each level has one unchanged
+control and two settings each for Gaussian, median and non-local means
+filtering. The 0% volume serves only as the reference.
+
+The primary question is whether improvements in peak signal-to-noise
+ratio (PSNR) and structural similarity (SSIM) consistently coincide with
+better GM–WM boundary fidelity. The plan distinguishes
+intensity errors at individual voxels from contrast errors at adjacent
+GM–WM pairs. All hypotheses are untested. The literature review continues.
+No denoising or performance evaluation has been implemented or run.
+
+## Milestone 3A — Approved anatomical evaluation regions
+
+The supervisor approved Milestones 1, 2 and 3A. All six dataset figures
+and seven anatomical inspection figures have been reviewed.
 
 The approved strategy processes each of the 181 axial slices independently.
 A GM–WM pair consists of a grey matter voxel (label 2) and a white matter
@@ -34,17 +48,13 @@ checks and how to interpret the outputs. Keep the masks and pairs
 (`data/processed/regions/regions.npz`), counts (`results/tables/regions/`)
 and inspection figures (`results/figures/regions/`) local.
 
-## Provisional research objectives and methods
+## Research objectives
 
-- Compare Gaussian, median and non-local means filtering on simulated
-  T1-weighted brain MRI.
-- Examine whether changes in peak signal-to-noise ratio (PSNR) and structural
-  similarity index (SSIM) agree with changes in GM–WM boundary preservation.
-- Compare processing time and inspect the spatial distribution of errors visually.
-
-The literature review continues separately. Research questions, algorithms,
-parameters and metric definitions remain provisional. No denoising
-experiments have been run.
+- Compare reconstruction quality across methods and noise levels.
+- Examine whether better conventional scores coincide with smaller
+  GM–WM boundary contrast errors.
+- Describe how the two predefined settings within each method affect
+  reconstruction and boundary fidelity.
 
 ## Milestone 2 — Dataset acquisition and technical validation
 
@@ -134,8 +144,10 @@ configuration for any future approved run.
 
 [configs/default.yaml](configs/default.yaml) specifies paths relative to the
 repository root, a provisional seed of `42` and console logging settings.
-Loading the configuration neither changes global random state nor creates
-files. Use a local generator to reproduce a sequence in the same environment.
+The existing loader reads those defaults only. The experimental design is
+a separate specification for review. Loading the defaults neither changes
+global random state nor creates files. Use a local generator to reproduce
+a sequence in the same environment.
 
 ```python
 import numpy as np
@@ -152,7 +164,7 @@ rng = np.random.default_rng(settings.random_seed)
 | Path | Contents |
 | --- | --- |
 | [src/mri_denoising/](src/mri_denoising/) | Configuration, BrainWeb acquisition, volume checks, anatomical regions and figures |
-| [configs/](configs/) | Project defaults, with no experimental parameters |
+| [configs/](configs/) | Project defaults, archive checksums and the separate [experimental design](configs/experiment.yaml) |
 | [tests/](tests/) | Synthetic checks and opt-in tests for local BrainWeb data |
 | [data/](data/) | Data guide and local storage for originals and derivatives |
 | [notebooks/](notebooks/) and [experiments/](experiments/) | Reserved for future approved work |
