@@ -17,10 +17,23 @@ tissue boundaries to examine that question.
   similarity index (SSIM) agree with changes in anatomical boundary-region error.
 - Compare processing time and inspect the spatial distribution of errors visually.
 
-These are proposals awaiting researcher approval. A possible T2-weighted
-extension remains undecided. Milestone 1 contains configuration, documentation
-and synthetic software checks only. No MRI data, denoising methods, evaluation
-code or experimental results are included.
+The researcher has approved the dataset selection for Milestone 2. The
+literature review continues separately. Algorithms, their parameters and
+final metric definitions remain provisional. No experiments have been run.
+
+## Milestone 2 — Dataset acquisition and technical validation
+
+The approved collection comprises six T1-weighted simulations of BrainWeb’s
+original normal brain phantom at 0%, 1%, 3%, 5%, 7% and 9% noise, plus its
+discrete tissue map. These conditions share one anatomy. They cannot establish
+performance across patients.
+
+After installation, follow the [data guide](data/README.md) to acquire the
+0% and 5% images and the tissue map first. Check the pilot volumes and
+inspection figures before requesting the other four images. The
+[validation guide](docs/dataset_validation.md) describes the physical grid,
+intensity scaling, tissue checks and separate tests for downloaded data.
+Volumes and inspection figures remain local.
 
 ## Install the foundation
 
@@ -56,9 +69,9 @@ uv run --locked ruff format --check .
 
 The smoke test imports the package and scientific libraries, loads the
 configuration and checks the lengths of two rows of a small numerical array.
-The full suite includes that test and checks paths, logging and random number
-repeatability. No checks require MRI files. Passing them establishes software
-readiness only.
+The default suite uses synthetic fixtures and runs without BrainWeb files.
+It checks software behavior. Use the separate, opt-in checks in the
+[validation guide](docs/dataset_validation.md) to verify local data.
 
 ### Using a CPU runtime in Google Colab
 
@@ -87,7 +100,7 @@ configuration for any future approved run.
 | --- | --- | --- |
 | NumPy | 2.4.6 | Arrays and seeded random number generation |
 | SciPy | 1.17.1 | Numerical routines, including the smoke test's vector norms |
-| Matplotlib | 3.11.2 | Plotting and future figure preparation |
+| Matplotlib | 3.11.2 | Local inspection figures |
 | pandas | 3.1.2 | Tabular data and future summaries |
 | scikit-image | 0.26.0 | Image processing utilities |
 | NiBabel | 5.5.0 | Neuroimaging file and spatial metadata handling |
@@ -114,19 +127,19 @@ rng = np.random.default_rng(settings.random_seed)
 
 | Path | Contents |
 | --- | --- |
-| [src/mri_denoising/](src/mri_denoising/) | Importable package and configuration loader |
+| [src/mri_denoising/](src/mri_denoising/) | Configuration, BrainWeb acquisition, volume checks and inspection figures |
 | [configs/](configs/) | Project defaults, with no experimental parameters |
-| [tests/](tests/) | Synthetic smoke test and configuration checks |
-| [data/](data/) | Data guide and empty `raw/` and `processed/` directories |
+| [tests/](tests/) | Synthetic software checks |
+| [data/](data/) | Data guide and local storage for originals and derivatives |
 | [notebooks/](notebooks/) and [experiments/](experiments/) | Reserved for future approved work |
-| [results/](results/) | Empty `figures/` and `tables/` directories for local outputs |
+| [results/](results/) | Local figures and tables, excluded from Git |
 | [docs/](docs/) | [Research overview](docs/research_overview.md), [decision log](docs/decision_log.md) and [experiment template](docs/experiment_log.md) |
 | [AGENTS.md](AGENTS.md) | Instructions for future Codex sessions |
 | [.gitignore](.gitignore) | Exclusions for data, outputs, secrets and local environments |
 
 ## Dataset acknowledgement
 
-The proposed source is the [BrainWeb Simulated Brain Database](https://brainweb.bic.mni.mcgill.ca/)
-at McGill University. Its simulated MRI volumes are distinct from clinical
-patient scans. The [data guide](data/README.md) links to the volume selector
-and anatomical model and describes how to document future acquisition.
+McGill University's [BrainWeb Simulated Brain Database](https://brainweb.bic.mni.mcgill.ca/)
+provides the simulated volumes and anatomical model. No clinical patient scans
+are included. See the [validation guide](docs/dataset_validation.md) for
+citation information.

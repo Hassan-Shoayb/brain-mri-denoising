@@ -27,16 +27,20 @@ scores consistently agree with changes in anatomical detail preservation.
 - How do the methods differ in processing time and the spatial distribution
   of residual errors?
 
-## Proposed dataset
+## Approved dataset for Milestone 2
 
-The proposed source is McGill University's [BrainWeb Simulated Brain
-Database](https://brainweb.bic.mni.mcgill.ca/). The initial focus is on
-[simulated T1-weighted volumes](https://brainweb.bic.mni.mcgill.ca/selection_normal.html)
-from the normal brain model. The corresponding
-[anatomical model](https://brainweb.bic.mni.mcgill.ca/brainweb/anatomic_normal.html)
-provides tissue labels and tissue membership volumes. The choice of data and
-how to use the model remain open. A T2-weighted extension would require a
-separate decision.
+The approved source is McGill University's [BrainWeb Simulated Brain
+Database](https://brainweb.bic.mni.mcgill.ca/). The selection covers
+[T1-weighted simulations](https://brainweb.bic.mni.mcgill.ca/selection_normal.html)
+of the original normal brain phantom under the ICBM protocol. The six
+noise levels (0%, 1%, 3%, 5%, 7% and 9%) share 1 mm slices, 1 mm isotropic
+spacing and 0% intensity non-uniformity.
+
+The matching [discrete anatomical model](https://brainweb.bic.mni.mcgill.ca/brainweb/anatomic_normal.html)
+assigns one tissue label to each voxel. Its use in later evaluation remains
+undecided. All six images represent the same underlying anatomy, so they
+cannot be counted as six independent subjects. The approved scope excludes
+other phantoms and MRI sequences.
 
 ## Proposed algorithms and evaluation
 
@@ -63,6 +67,8 @@ means filtering.
 
 Research in progress — project foundation established. Experimental evaluation pending.
 
-The researcher has yet to approve the scientific design. No datasets have
-been acquired or experiments run. See the [decision log](decision_log.md)
-for the distinction between engineering choices and research proposals.
+The supervisor approved the software foundation. Milestone 2 covers only
+[acquisition and technical validation](dataset_validation.md). The literature
+review is ongoing. Algorithm parameters and metric definitions remain
+provisional. See the [decision log](decision_log.md) for the scope of each
+approval.

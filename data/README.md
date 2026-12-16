@@ -1,41 +1,60 @@
-# Data management
+# BrainWeb data guide
 
-The proposed source is McGill University's [BrainWeb Simulated Brain
-Database](https://brainweb.bic.mni.mcgill.ca/). BrainWeb generates MRI
-volumes with a simulator. This project proposes to use simulated images and
-anatomical model data only. Clinical patient scans are outside its scope.
+Use McGill University's [BrainWeb Simulated Brain Database](https://brainweb.bic.mni.mcgill.ca/)
+for the original normal brain phantom. The six T1-weighted volumes represent
+one simulated anatomy at different noise levels. No clinical patient scans
+are involved.
 
-Milestone 1 requires no downloads. The foundation checks use small numerical
-arrays created in memory.
+## Approved selection
 
-## Local directories
+- [Normal brain MRI](https://brainweb.bic.mni.mcgill.ca/selection_normal.html)
+  with the ICBM T1 protocol, 1 mm slices, 1 mm isotropic voxels, 0% intensity
+  non-uniformity (RF) and noise levels of 0%, 1%, 3%, 5%, 7% and 9%.
+- The matching 1 mm [discrete tissue model](https://brainweb.bic.mni.mcgill.ca/brainweb/anatomic_normal.html).
+  Choose the discrete file only. The fuzzy membership maps are outside this
+  acquisition.
+- Use MINC from BrainWeb directly. Do not substitute another phantom, MRI
+  sequence or mirror.
 
-| Directory | Purpose |
+## Acquisition and inspection
+
+Review the current BrainWeb access and citation guidance and the
+[validation procedure](../docs/dataset_validation.md). From the repository
+root, install the locked environment and request the three pilot files.
+
+```sh
+uv sync --locked
+uv run --locked python -m mri_denoising.brainweb pilot
+```
+
+Inspect the 0% and 5% T1 images and the discrete model. Check the manifest
+and local figures for correct intensity scaling, tissue counts and physical
+alignment. Matching array dimensions alone cannot establish alignment. Stop
+and investigate any discrepancy before proceeding.
+
+Only after the pilot passes, request the other four T1 volumes. The final
+command verifies the local collection offline.
+
+```sh
+uv run --locked python -m mri_denoising.brainweb complete
+uv run --locked python -m mri_denoising.brainweb verify
+```
+
+## Local files and provenance
+
+| Path from the repository root | Purpose |
 | --- | --- |
-| `raw/` | Preserve original downloads unchanged, including any approved tissue labels. |
-| `processed/` | Keep derived files separate from originals and traceable to their inputs. |
+| `data/raw/brainweb/` | Preserve the original downloaded bytes unchanged. |
+| `data/raw/brainweb/manifest.json` | Record file identities, sources, dates, acquisition settings, byte sizes, local SHA-256 checksums and validation details. |
+| `results/figures/brainweb/` | Inspect local PNG figures. Use the MINC files for numerical work. |
+| `data/processed/` | Reserved for future approved derivatives, kept separate from originals. |
 
-Keep data files out of Git. Do not force-add ignored files, embed volumes in
-notebooks or publish datasets without explicit instructions from the
-researcher.
+BrainWeb notes that its simulations may change. Keep the manifest with the
+files so that a later download can be compared with this copy. A locally
+computed checksum identifies the bytes received. It does not certify their
+origin or constitute a publisher checksum.
 
-## Future acquisition procedure
-
-Proceed only after the researcher approves the selection and requests acquisition.
-
-1. Review BrainWeb's current access, use and citation guidance. Check any
-   applicable redistribution conditions before sharing files.
-2. Use the [normal brain volume selector](https://brainweb.bic.mni.mcgill.ca/selection_normal.html)
-   for the approved images. If tissue labels are requested, consult the
-   [normal brain anatomical model](https://brainweb.bic.mni.mcgill.ca/brainweb/anatomic_normal.html)
-   and record which representation was selected.
-3. Save the original files under `raw/`. Record the source URL, retrieval date,
-   version if supplied, selection settings, format, filenames, byte sizes and
-   SHA-256 checksums. BrainWeb notes that its simulations may change over time,
-   so retain these details even if the provider gives no version number.
-4. Verify file integrity and confirm that the selected images and any labels
-   have compatible spatial dimensions, spacing and orientation before use.
-   Record discrepancies and resolve them before processing.
-5. Write any approved derivatives to `processed/`. Record the source checksums,
-   code revision and configuration used to create them in the
-   [experiment log](../docs/experiment_log.md).
+Keep volumes, archives, the local manifest and inspection figures out of
+Git and public notebooks. Never store personal details, credentials or
+temporary tokens in a manifest. Dataset publication requires separate
+researcher approval and a review of applicable redistribution conditions.
