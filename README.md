@@ -26,8 +26,8 @@ code or experimental results are included.
 
 Use Git and [uv](https://docs.astral.sh/uv/getting-started/installation/).
 The baseline uses uv 0.11.21 and CPython 3.11.15. The project also permits
-Python 3.12. A CPU is sufficient. The initial install requires internet access
-and cloning requires access to this private repository.
+Python 3.12. A CPU is sufficient. The initial install requires internet access.
+Anyone can clone this public repository without signing in.
 
 ```sh
 git clone https://github.com/Hassan-Shoayb/brain-mri-denoising.git
@@ -62,8 +62,13 @@ readiness only.
 
 ### Using a CPU runtime in Google Colab
 
-Make a private copy of the checkout available in the runtime, including the
-hidden `.python-version` and `.gitkeep` files. Use `%cd` to enter its root.
+In a fresh runtime, clone the repository and enter its root.
+
+```python
+!git clone https://github.com/Hassan-Shoayb/brain-mri-denoising.git
+%cd brain-mri-denoising
+```
+
 If uv is unavailable, bootstrap it in a cell with `%pip install uv==0.11.21`.
 Then run `!uv sync --locked` and `!uv run --locked pytest -q`. The commands
 use the project's virtual environment. Ordinary notebook cells still use

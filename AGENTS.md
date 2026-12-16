@@ -26,7 +26,8 @@ Codex is responsible for implementation, reproducibility and technical checks.
   Keep data, generated outputs and credentials out of commits and notebooks.
   Never force-add ignored data.
 - Obtain explicit instructions before publishing a dataset or changing
-  repository visibility. Keep the repository private.
+  repository visibility. The repository is public. Permission to publish
+  the code does not extend to datasets.
 - Use project-relative paths and the uv environment. Keep `pyproject.toml`
   and `uv.lock` consistent. Explain dependency changes and verify a clean
   installation after changing the environment.
