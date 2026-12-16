@@ -1,25 +1,50 @@
-# Noise Reduction and Anatomical Detail Preservation in Brain MRI: A Comparative Evaluation of Classical Denoising Techniques
+# Noise Reduction and Grey–White Matter Boundary Preservation in Simulated Brain MRI: A Comparative Evaluation of Classical Denoising Methods
 
 **Research in progress — project foundation established. Experimental evaluation pending.**
 
 **Researcher** — Shaibu Hassan ([Hassan-Shoayb](https://github.com/Hassan-Shoayb))
 
-This project asks whether improvements in conventional image-quality scores
-consistently coincide with better preservation of anatomical detail in
-simulated brain MRI. A whole-image score can be compared with errors near
-tissue boundaries to examine that question.
+This project asks whether better image-quality scores consistently coincide
+with better preservation of the boundary between grey matter (GM) and white
+matter (WM) in simulated brain MRI.
 
-## Research objectives and proposed approach
+## Milestone 3A — Anatomical evaluation regions
+
+The supervisor approved Milestones 1 and 2. All six dataset inspection
+figures have been reviewed. Milestone 3A covers region construction,
+technical validation and visual inspection only.
+
+The approved strategy processes each of the 181 axial slices independently.
+A GM–WM pair consists of a grey matter voxel (label 2) and a white matter
+voxel (label 3) directly adjacent along a row or column in the same slice.
+The boundary contains both endpoints of every pair. A voxel can belong to
+several pairs but appears only once in the mask. The remaining GM and WM
+voxels form the non-interface tissue mask.
+
+With the verified local BrainWeb collection and the environment below, run
+these commands from the repository root.
+
+```sh
+uv run --locked python -m mri_denoising.anatomy
+uv run --locked pytest -q tests/verify_regions.py
+```
+
+The [anatomical region guide](docs/anatomical_regions.md) explains the
+checks and how to interpret the outputs. Keep the masks and pairs
+(`data/processed/regions/regions.npz`), counts (`results/tables/regions/`)
+and inspection figures (`results/figures/regions/`) local.
+
+## Provisional research objectives and methods
 
 - Compare Gaussian, median and non-local means filtering on simulated
   T1-weighted brain MRI.
 - Examine whether changes in peak signal-to-noise ratio (PSNR) and structural
-  similarity index (SSIM) agree with changes in anatomical boundary-region error.
+  similarity index (SSIM) agree with changes in GM–WM boundary preservation.
 - Compare processing time and inspect the spatial distribution of errors visually.
 
-The researcher has approved the dataset selection for Milestone 2. The
-literature review continues separately. Algorithms, their parameters and
-final metric definitions remain provisional. No experiments have been run.
+The literature review continues separately. Research questions, algorithms,
+parameters and metric definitions remain provisional. No denoising
+experiments have been run.
 
 ## Milestone 2 — Dataset acquisition and technical validation
 
@@ -28,9 +53,8 @@ original normal brain phantom at 0%, 1%, 3%, 5%, 7% and 9% noise, plus its
 discrete tissue map. These conditions share one anatomy. They cannot establish
 performance across patients.
 
-After installation, follow the [data guide](data/README.md) to acquire the
-0% and 5% images and the tissue map first. Check the pilot volumes and
-inspection figures before requesting the other four images. The
+Use the existing collection when available. For a new checkout without
+data, the [data guide](data/README.md) describes staged acquisition. The
 [validation guide](docs/dataset_validation.md) describes the physical grid,
 intensity scaling, tissue checks and separate tests for downloaded data.
 Volumes and inspection figures remain local.
@@ -127,9 +151,9 @@ rng = np.random.default_rng(settings.random_seed)
 
 | Path | Contents |
 | --- | --- |
-| [src/mri_denoising/](src/mri_denoising/) | Configuration, BrainWeb acquisition, volume checks and inspection figures |
+| [src/mri_denoising/](src/mri_denoising/) | Configuration, BrainWeb acquisition, volume checks, anatomical regions and figures |
 | [configs/](configs/) | Project defaults, with no experimental parameters |
-| [tests/](tests/) | Synthetic software checks |
+| [tests/](tests/) | Synthetic checks and opt-in tests for local BrainWeb data |
 | [data/](data/) | Data guide and local storage for originals and derivatives |
 | [notebooks/](notebooks/) and [experiments/](experiments/) | Reserved for future approved work |
 | [results/](results/) | Local figures and tables, excluded from Git |
