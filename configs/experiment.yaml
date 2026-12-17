@@ -1,7 +1,9 @@
-# Milestone 3B design specification. No runner reads this file.
+# Milestone 4A permits filter implementation and synthetic verification only.
 protocol:
-  revision: 1
-  status: pending_supervisor_review
+  revision: 2
+  date: "2026-12-17"
+  status: supervisor_approved
+  authorised_scope: filter_implementation_and_synthetic_verification
   execution_authorised: false
   primary_question: RQ2
   hypotheses: {H1: untested, H2: untested, H3: untested}
@@ -48,7 +50,7 @@ methods:
   nlm:
     api: skimage.restoration.denoise_nl_means
     fixed:
-      patch_size: 5
+      patch_size: 5  # Approved API value. See the protocol for the fast kernel indexing.
       patch_distance: 6
       fast_mode: true
       sigma: 0
@@ -114,14 +116,29 @@ evaluation:
     boundary_contrast_error: mean_absolute_difference
     signed_boundary_contrast_bias: mean_signed_difference
 
+# Future benchmark specification only. No benchmark is authorised.
 runtime:
+  host: existing_intel_mac
+  device: cpu
+  python: "3.11.15"
+  workers: 1
+  numerical_threads_where_controllable: 1
+  execution_order:
+    initial: matrix_row_major_excluding_controls
+    noise_percent: [1, 3, 5, 7, 9]
+    columns: [G1, G2, M1, M2, N1, N2]
+    shuffle: numpy.random.Generator.shuffle
+    bit_generator: PCG64
+    seed: 42
+    shuffles: 1
   scope: cpu_wall_seconds_per_filtered_cell_full_volume
   exclude: [loading, saving, plotting, metrics]
   untimed_warmups: 1
   timed_repetitions: 3
   report: median
   control: "NA"
-  record: [hardware, operating_system, python, dependency_versions, threads, workers, execution_order, system_load]
+  record: [hardware, operating_system, python, dependency_versions, threads, workers,
+           execution_order, system_load, power_conditions, execution_conditions]
 
 comparison:
   analysis: descriptive_single_phantom
@@ -129,12 +146,22 @@ comparison:
   delta: filtered_minus_same_noise_control
   measures: [psnr, ssim, boundary_contrast_error, boundary_mae, non_interface_mae]
   directions: [decrease, tie, increase]
-  # Proposed numerical equality rule for review, applied before rounding.
+  # Numerical equality only, applied before rounding.
   tie: {rule: max_absolute_or_relative, atol: 1.0e-12, rtol: 1.0e-12}
   missing_measurement: {delta: "NA", direction: "NA"}
   both_psnr_positive_infinity: {delta: "NA", direction: tie}
+  filtered_psnr_infinite_control_finite: {delta: "+inf", direction: increase}
+  filtered_psnr_finite_control_infinite: {delta: "-inf", direction: decrease}
   trade_off:
     require_increase: boundary_contrast_error
     also_require_any_increase: [psnr, ssim]
     assess_separately: [primary, secondary]
+  discordance_proportion:
+    population: all_filtered_cells_vs_same_noise_control
+    scores_separately: [psnr, ssim]
+    regions_separately: [primary, secondary]
+    numerator: score_increase_and_boundary_contrast_error_increase
+    denominator: score_increase_and_defined_boundary_contrast_error_comparison
+    empty_denominator: "NA"
+    retain: [counts, ties, missing_measurements, effect_sizes]
   retain_all_cells: true

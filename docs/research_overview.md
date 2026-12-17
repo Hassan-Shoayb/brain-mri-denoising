@@ -23,7 +23,7 @@ effect of changing strength within each method.
 - **RQ3** — How does filtering strength influence the relationship between noise reduction and boundary preservation?
 
 The [protocol](experimental_protocol.md) records three untested hypotheses
-and the proposed descriptive comparisons.
+and the approved plan for descriptive comparisons.
 
 ## Approved dataset for Milestone 2
 
@@ -54,7 +54,7 @@ validation. The labels define region membership independently of MRI
 intensities. The noise-free T1 image provides the anatomical backdrop for
 inspection.
 
-## Proposed evaluation
+## Planned evaluation
 
 Each noisy volume supplies an unchanged control and six filtered versions
 in the [planned matrix](../configs/experiment.yaml). The two strengths
@@ -71,8 +71,11 @@ evaluation.
 
 The analysis pairs each filtered cell with its own noise-level control.
 A quality score increase alongside greater boundary contrast error would
-indicate a potential trade-off. The two quality scores are assessed
-separately.
+indicate a potential trade-off. Among cells with an increased quality
+score and a defined boundary contrast error comparison, the planned
+discordance proportion counts the fraction with increased contrast error.
+Report PSNR and SSIM separately for combined tissue and the whole volume.
+The proportion is undefined when no cells qualify.
 
 ## Scientific limitations
 
@@ -88,8 +91,10 @@ separately.
 
 Research in progress — project foundation established. Experimental evaluation pending.
 
-The supervisor approved the foundation, [dataset validation](dataset_validation.md)
-and [anatomical regions](anatomical_regions.md). All 13 inspection figures
-have been reviewed. The Milestone 3B protocol awaits supervisor review.
-The literature review continues. See the [decision log](decision_log.md)
-for the scope of each approval.
+The supervisor approved the foundation, [dataset validation](dataset_validation.md),
+[anatomical regions](anatomical_regions.md) and Milestone 3B
+[experimental protocol](experimental_protocol.md). All 13 dataset and
+anatomical inspection figures have been reviewed. Milestone 4A authorises
+[filter implementation and synthetic verification](filtering.md) only.
+Experimental execution remains disabled. The literature review continues.
+See the [decision log](decision_log.md) for the scope of each approval.

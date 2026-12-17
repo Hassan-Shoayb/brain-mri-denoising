@@ -8,7 +8,26 @@ This project asks whether better image-quality scores consistently coincide
 with better preservation of the boundary between grey matter (GM) and white
 matter (WM) in simulated brain MRI.
 
-## Milestone 3B — Experimental protocol awaiting supervisor review
+## Milestone 4A — Filter implementation and synthetic verification
+
+The seven approved settings are implemented for independent 2D axial
+processing. The [filtering guide](docs/filtering.md) explains the input
+checks, independent numerical predictions and observed behaviour of the
+locked fast NLM kernel. Run these checks from the repository root after
+[installation](#install-the-foundation). They use synthetic arrays only.
+
+```sh
+uv run --locked pytest -q
+uv run --locked python -m mri_denoising.nlm_checks
+uv run --locked python -m mri_denoising.filter_figures
+```
+
+The five figures stay local in `results/figures/filters/`. Milestone 4A
+awaits supervisor review. Experimental execution remains disabled.
+No BrainWeb image has been filtered and no performance measures or
+runtime benchmarks have been run.
+
+## Milestone 3B — Approved experimental protocol
 
 The [experimental protocol](docs/experimental_protocol.md) and
 [machine-readable design](configs/experiment.yaml) specify a paired
@@ -21,7 +40,8 @@ ratio (PSNR) and structural similarity (SSIM) consistently coincide with
 better GM–WM boundary fidelity. The plan distinguishes
 intensity errors at individual voxels from contrast errors at adjacent
 GM–WM pairs. All hypotheses are untested. The literature review continues.
-No denoising or performance evaluation has been implemented or run.
+Revision 2 records the supervisor's decisions on numerical ties, fast NLM,
+future timing and the planned descriptive analysis.
 
 ## Milestone 3A — Approved anatomical evaluation regions
 
@@ -144,10 +164,11 @@ configuration for any future approved run.
 
 [configs/default.yaml](configs/default.yaml) specifies paths relative to the
 repository root, a provisional seed of `42` and console logging settings.
-The existing loader reads those defaults only. The experimental design is
-a separate specification for review. Loading the defaults neither changes
-global random state nor creates files. Use a local generator to reproduce
-a sequence in the same environment.
+The defaults loader leaves global random state unchanged and creates no
+files. A separate [filter settings loader](src/mri_denoising/filter_config.py)
+reads the approved methods from `configs/experiment.yaml`. The future
+benchmark shuffle has its own approved seed of 42 in that file. Use a
+local generator for reproducible synthetic inputs.
 
 ```python
 import numpy as np
@@ -163,7 +184,7 @@ rng = np.random.default_rng(settings.random_seed)
 
 | Path | Contents |
 | --- | --- |
-| [src/mri_denoising/](src/mri_denoising/) | Configuration, BrainWeb acquisition, volume checks, anatomical regions and figures |
+| [src/mri_denoising/](src/mri_denoising/) | Configuration, BrainWeb acquisition, volume checks, anatomical regions, filters and verification figures |
 | [configs/](configs/) | Project defaults, archive checksums and the separate [experimental design](configs/experiment.yaml) |
 | [tests/](tests/) | Synthetic checks and opt-in tests for local BrainWeb data |
 | [data/](data/) | Data guide and local storage for originals and derivatives |

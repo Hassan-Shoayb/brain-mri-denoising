@@ -2,12 +2,19 @@
 
 **Noise Reduction and Grey–White Matter Boundary Preservation in Simulated Brain MRI: A Comparative Evaluation of Classical Denoising Methods**
 
-Shaibu Hassan · Milestone 3B · Revision 1 · 16 December 2026
+Shaibu Hassan · Revision 2 · 17 December 2026
 
-**Pending supervisor review.** This version-controlled plan precedes performance
-evaluation. It has no external registration. The [design file](../configs/experiment.yaml)
-specifies the same settings and identifiers. Neither document authorises a
-pilot, implementation or experiment.
+**Supervisor-approved protocol. Experimental execution remains disabled.**
+The supervisor reviewed Milestone 3B, its matrix and configuration, and
+the tagged fast NLM source. Milestone 4A authorises filter implementation
+and synthetic software verification only. No BrainWeb filtering, performance
+measurement, pilot or timing run is authorised.
+
+[Revision 1](https://github.com/Hassan-Shoayb/brain-mri-denoising/blob/30e6865af85898dd4126f1eaed26b06b0d76db57/docs/experimental_protocol.md)
+records the original proposal. Revision 2 retains the same 35 cells and
+filter settings, resolves numerical and timing conventions, and adds a
+descriptive discordance proportion. See the [design file](../configs/experiment.yaml)
+and [decision log](decision_log.md). This plan has no external registration.
 
 ## Questions and hypotheses
 
@@ -61,7 +68,8 @@ Each table entry is one full-volume evaluation. Its ID consists of `n`,
 two digits for the noise percentage, a hyphen and the configuration code.
 For example, `n05-N2` and its control `n05-U` share the same 5% input.
 Each filter column uses the method's shared `fixed` settings plus its entry
-in `variants`. U has no parameters. Table order does not prescribe execution order.
+in `variants`. U has no parameters. The table gives the starting order
+for the future benchmark shuffle described below.
 
 | Noise | U | G1 | G2 | M1 | M2 | N1 | N2 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -106,14 +114,15 @@ It mirrors around the edge pixel centre, placing `b` immediately to the left.
 Keep these native conventions without additional padding. They can affect
 comparisons near image edges.
 
-**NLM detail for review.** The specification fixes the API argument
+**Approved NLM implementation.** Retain scikit-image 0.26.0 fast NLM with
 `patch_size=5`. In the tagged fast kernel, the [cumulative sum](https://github.com/scikit-image/scikit-image/blob/v0.26.0/src/skimage/restoration/_nl_means_denoising.pyx#L513-L524)
 includes its current pixel. The [corner differences](https://github.com/scikit-image/scikit-image/blob/v0.26.0/src/skimage/restoration/_nl_means_denoising.pyx#L352-L356)
 at offsets −2 and +2 therefore appear to sum offsets −1 through +2 on
-each axis (4 × 4 differences), with the nominal 25 in the distance scaling.
-This is a source reading only. Confirm in review that the pinned API behaviour
-is the intended method before a pilot. Do not change the patch parameter or
-describe the effective support as a verified centred 5 × 5 sum.
+each axis (4 × 4 differences), with a nominal divisor of $25h^2$ for a
+single channel. This interpretation of the source motivates the separate
+[synthetic numerical checks](filtering.md). Neither the interpretation nor
+those checks establish an upstream defect. Keep both approved strengths
+and the original API parameters unchanged.
 
 ## Evaluation regions
 
@@ -236,6 +245,16 @@ anatomical displacement or establish diagnostic performance.
 
 ### CPU filtering time
 
+The future benchmark will use the existing Intel Mac, CPU only, Python
+3.11.15, one execution worker and one numerical-library thread wherever
+controllable. Construct the list of filtered IDs in row-major matrix order,
+visiting noise levels 1%, 3%, 5%, 7% and 9% in that order. Within each row
+use G1, G2, M1, M2, N1 and N2, omitting U. Shuffle this one-dimensional
+list of 30 IDs once with a fresh NumPy `Generator` backed by `PCG64`
+seeded with 42, using `Generator.shuffle` with no prior draws. Record the
+exact realised execution order. Complete the warm-up and timed repetitions
+for one ID before moving to the next.
+
 For **each of the 30 filtered cells**, start from the same already decoded
 input on each repetition. Plan one untimed full-volume warm-up and three
 timed full-volume repetitions. Measure elapsed wall-clock seconds with a
@@ -246,10 +265,11 @@ durations and report their median, the middle sorted value. Filtering time
 for U is NA.
 
 Record CPU, core count, memory, operating system, Python and dependency
-versions, parallelism, worker and thread settings, execution order and
-relevant system load. Hold the environment and execution settings fixed
-across methods. Time depends on that environment. Repetitions measure
-timing variability and do not add anatomical observations.
+versions, actual worker and thread settings, power source and power mode,
+system load and other relevant execution conditions. Record any library
+whose thread count could not be controlled. Hold the environment and
+execution settings fixed across methods. Time depends on that environment.
+Repetitions measure timing variability and do not add anatomical observations.
 
 ## Aggregation and descriptive comparisons
 
@@ -268,17 +288,18 @@ timing variability and do not add anatomical observations.
 3. Record **increase, tie or decrease** on each measure. Increases favour
    PSNR and SSIM. Decreases favour each absolute error. Retain the unrounded
    delta even for a numerical tie. For finite filtered and control values
-   $a,b$, the proposed tie rule is
+   $a,b$, the approved numerical tie rule is
    $|a-b|\leq\max(10^{-12},10^{-12}\max(|a|,|b|))$.
    The absolute tolerance is in the measure's units and the relative
    tolerance is dimensionless. This symmetric rule handles values near zero
-   and allows for floating-point roundoff at larger scales. It has no
-   clinical or practical significance threshold. Round only for display.
+   and allows for floating-point roundoff at larger scales. It defines only
+   numerical equality. Round only for display.
 4. If either measurement is NA, both delta and direction are NA. Two
-   positive infinite PSNRs tie but their arithmetic delta is NA. One
-   positive infinity outranks a finite PSNR, giving the corresponding
-   signed infinite delta. Investigate unexpected nonfinite values or
-   failed runs and retain their IDs and reasons. Never impute performance.
+   infinite PSNRs (+∞ and +∞) tie with an arithmetic delta of NA.
+   Filtered +∞ versus a finite control is an increase (delta +∞).
+   A finite filtered value versus control +∞ is a decrease (delta −∞).
+   Investigate unexpected nonfinite values or failed runs and retain their
+   IDs and reasons. Never impute performance.
 5. **RQ2** — Flag a potential quality–boundary trade-off when boundary
    contrast error increases and either primary PSNR or primary SSIM
    increases by the rule above. Record the two score directions separately,
@@ -291,6 +312,29 @@ timing variability and do not add anatomical observations.
    non-interface MAE and boundary contrast error. Two predefined values
    cannot establish an optimum or a continuous response curve.
 
+### Descriptive discordance proportion for RQ2
+
+Report four proportions across the 30 filtered cells. Evaluate PSNR and
+SSIM separately for the primary tissue region and again for the secondary
+whole-volume region. Pair each cell with its own noise-level control and
+apply the numerical direction rules above to both comparisons.
+
+- **Denominator** — Count cells where the selected quality score increases
+  and the boundary contrast error comparison is defined.
+- **Numerator** — Of those cells, count how many also show an increase in
+  boundary contrast error.
+- **Proportion** — Divide the numerator by the denominator. Report NA when
+  the denominator is zero.
+
+A quality tie does not qualify as an increase. A boundary contrast error tie is
+defined and can enter the denominator, but never the numerator. Keep both
+counts, each cell's effect sizes (unrounded paired changes), all directions,
+ties and missing measurements. This proportion describes how often a
+quality gain accompanies a larger contrast error among eligible cells.
+It does not express the magnitude of those changes.
+
+### Limits of inference
+
 This is a descriptive comparison of **one simulated anatomy** with one
 available noisy input per level. Noise levels, slices, voxels, contacts
 and overlapping windows are dependent observations of that anatomy.
@@ -302,9 +346,9 @@ populations from this design.
 
 ## Safeguards and future acceptance criteria
 
-Before any implementation, obtain supervisor review and separate researcher
-authorisation. A future pilot may check correctness, numerical stability,
-memory and runtime only. Never use the pilot to tune strengths, select
+Further implementation and experimental execution require separate
+authorisation after supervisor review. A future pilot may check correctness,
+numerical stability, memory and runtime only. Never use it to tune strengths, select
 favourable cells or exclude poor results. Record the Git revision, exact
 configuration, input checksums and environment for each authorised run.
 Keep the [experiment log](experiment_log.md) for actual authorised runs.
@@ -315,7 +359,8 @@ results and implications in the [decision log](decision_log.md). Update both
 specifications together and obtain review before the affected analysis.
 Record deviations and their handling alongside the affected run.
 
-The following checks are requirements for **future implementation** only.
+Milestone 4A covers the filtering and isolation checks on synthetic inputs.
+The metric checks below remain requirements for future implementation.
 
 | Check | Required outcome |
 | --- | --- |
@@ -329,7 +374,7 @@ The following checks are requirements for **future implementation** only.
 | Information separation | Verify filter arguments and data access exclude reference information, anatomical labels, masks and pairs. |
 | Design coverage | Each planned ID occurs once in the matrix, with exactly one U per nonzero noise level and no 0% cell. |
 
-## Basis and review items
+## Scientific and software basis
 
 The papers below establish background and method origins. The linked
 software documentation and tagged source above specify library behaviour.
@@ -342,9 +387,5 @@ cutoffs in this protocol. The wider literature review continues.
 - Buades, Coll and Morel (2005). [A non-local algorithm for image denoising](https://doi.org/10.1109/CVPR.2005.38). *CVPR*, vol. 2, 60–65.
 - Wang, Bovik, Sheikh and Simoncelli (2004). [Image quality assessment: From error visibility to structural similarity](https://doi.org/10.1109/TIP.2003.819861). *IEEE Transactions on Image Processing*, 13, 600–612.
 
-**For supervisor review.** Confirm the pinned fast NLM interpretation and
-the proposed numerical tie and infinite-delta conventions. Specify the
-timing host, worker and thread settings and run order before benchmarking.
-The design reports each quality score separately and sets no threshold
-for declaring a hypothesis confirmed. No denoising pilot or
-performance evaluation has taken place.
+The design sets no threshold for declaring a hypothesis confirmed.
+No denoising pilot or performance evaluation has taken place.
