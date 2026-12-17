@@ -6,9 +6,9 @@ Shaibu Hassan · Revision 2 · 17 December 2026
 
 **Supervisor-approved protocol. Experimental execution remains disabled.**
 The supervisor reviewed Milestone 3B, its matrix and configuration, and
-the tagged fast NLM source. The supervisor also approved the technical
-implementation of Milestone 4A. Visual review of its five synthetic figures
-is pending. Milestone 4B authorises metric implementation, numerical
+the tagged fast NLM source. The supervisor approved the Milestone 4A
+implementation and visually inspected and approved all five synthetic
+figures. Milestone 4B authorises metric implementation, numerical
 verification and comparison tests using synthetic inputs only. No BrainWeb
 filtering or performance measurement, pilot or timing run is authorised.
 

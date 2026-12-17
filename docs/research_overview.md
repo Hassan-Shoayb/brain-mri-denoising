@@ -94,9 +94,9 @@ Research in progress — project foundation established. Experimental evaluation
 The supervisor approved the foundation, [dataset validation](dataset_validation.md),
 [anatomical regions](anatomical_regions.md) and Milestone 3B
 [experimental protocol](experimental_protocol.md). All 13 dataset and
-anatomical inspection figures have been reviewed. The supervisor approved
-the technical [Milestone 4A filter implementation](filtering.md). Visual
-review of the five synthetic figures remains pending.
+anatomical inspection figures have been reviewed. [Milestone 4A](filtering.md)
+is complete. The supervisor approved the filtering implementation and
+visually inspected and approved all five synthetic verification figures.
 
 Milestone 4B authorises [metric implementation and verification](metrics.md)
 using synthetic images and synthetic comparison records only. Experimental

@@ -40,8 +40,9 @@ uv run --locked python -m mri_denoising.nlm_checks
 uv run --locked python -m mri_denoising.filter_figures
 ```
 
-The supervisor approved the technical implementation. Visual review of
-the five local figures in `results/figures/filters/` remains pending.
+Milestone 4A is complete. On 17 December 2026 the supervisor confirmed
+approval of the implementation and all five synthetic verification figures
+after visual inspection. The figures remain local in `results/figures/filters/`.
 
 ## Milestone 3B — Approved experimental protocol
 
