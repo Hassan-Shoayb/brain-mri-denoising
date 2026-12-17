@@ -4,14 +4,15 @@
 
 Shaibu Hassan · Revision 2 · 17 December 2026
 
-**Revision 2 remains in force. Only the restricted 5% pilot is authorised.**
+**Revision 2 remains in force. Milestone 6 execution is authorised separately.**
 The supervisor reviewed Milestone 3B, its matrix and configuration, and
 the tagged fast NLM source. The supervisor approved the Milestone 4A
 implementation and visually inspected and approved all five synthetic
 figures. Shaibu Hassan approved Milestone 4B following AI-assisted
-technical and mathematical review. He authorised the [Milestone 5 pilot](pilot.md)
-only. Its seven 5% cells use the unchanged definitions below. Full
-experimental execution and timing runs remain disabled.
+technical and mathematical review. He approved the [Milestone 5 pilot](pilot.md)
+and authorised the [Milestone 6 execution procedure](full_experiment.md).
+The separate permission leaves the historical pilot configuration and
+the scientific definitions below unchanged.
 
 [Revision 1](https://github.com/Hassan-Shoayb/brain-mri-denoising/blob/30e6865af85898dd4126f1eaed26b06b0d76db57/docs/experimental_protocol.md)
 records the original proposal. Revision 2 retains the same 35 cells and
@@ -72,7 +73,7 @@ two digits for the noise percentage, a hyphen and the configuration code.
 For example, `n05-N2` and its control `n05-U` share the same 5% input.
 Each filter column uses the method's shared `fixed` settings plus its entry
 in `variants`. U has no parameters. The table gives the starting order
-for the future benchmark shuffle described below.
+for the benchmark shuffle described below.
 
 | Noise | U | G1 | G2 | M1 | M2 | N1 | N2 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -248,7 +249,7 @@ anatomical displacement or establish diagnostic performance.
 
 ### CPU filtering time
 
-The future benchmark will use the existing Intel Mac, CPU only, Python
+The benchmark uses the existing Intel Mac, CPU only, Python
 3.11.15, one execution worker and one numerical-library thread wherever
 controllable. Construct the list of filtered IDs in row-major matrix order,
 visiting noise levels 1%, 3%, 5%, 7% and 9% in that order. Within each row
@@ -351,8 +352,7 @@ populations from this design.
 
 ## Safeguards and software acceptance criteria
 
-Further implementation and the full experiment require separate authorisation
-after review. The restricted pilot checks integration, numerical stability,
+Work beyond Milestone 6 requires separate authorisation after review. The restricted pilot checks integration, numerical stability,
 spatial integrity and reproducibility. Never use it to tune strengths, select
 favourable cells or exclude poor results. Record the Git revision, exact
 configuration, input checksums and environment for each authorised run.

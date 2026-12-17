@@ -9,6 +9,10 @@ remains at revision 2. The approval of Milestone 4B followed AI-assisted
 technical and mathematical review. The [decision log](decision_log.md)
 records the limits of the researcher's authorisation.
 
+The researcher subsequently approved this pilot after AI-assisted review
+of the report and all six figures. The [full experiment](full_experiment.md)
+uses the existing pilot as a reproduction check only.
+
 ## Reproduction and safeguards
 
 Use the implementation commit recorded in the [experiment log](experiment_log.md)

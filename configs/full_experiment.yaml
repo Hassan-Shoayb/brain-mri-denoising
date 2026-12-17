@@ -1,0 +1,11 @@
+# Separate Milestone 6 execution permission for the frozen revision 2 design.
+milestone: 6
+full_execution_authorised: true
+scope: predefined_35_cells_and_cpu_benchmark_only
+scientific_config: configs/experiment.yaml
+scientific_sha256: 1256be23e38ea6fe2ae93006b56fa9903e592b79d8873a93d18329335aba0a1e
+region_archive_sha256: 2818d0f3b837a421c3b9657d786b905279f1c4108f2a90b3461397d8cd670d2f
+pilot_commit: 39a503ee1be0944bc406adee614ea648aacea933
+pilot_run: pilot-5pct-20261217T124541Z-3e161ff0
+quality_output: first_timed_repetition
+save_native_volumes: true

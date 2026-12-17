@@ -1,6 +1,6 @@
 # Noise Reduction and Grey–White Matter Boundary Preservation in Simulated Brain MRI: A Comparative Evaluation of Classical Denoising Methods
 
-**Research in progress — 5% technical pilot completed. Full evaluation disabled.**
+**Research in progress — 35-cell evaluation and CPU benchmark authorised.**
 
 **Researcher** — Shaibu Hassan ([Hassan-Shoayb](https://github.com/Hassan-Shoayb))
 
@@ -8,14 +8,24 @@ This project asks whether better image-quality scores consistently coincide
 with better preservation of the boundary between grey matter (GM) and white
 matter (WM) in simulated brain MRI.
 
+## Milestone 6 — Full experiment and controlled CPU timing
+
+The [execution guide](docs/full_experiment.md) explains the separate
+[authorisation](configs/full_experiment.yaml), the unchanged revision 2
+design and the read-only checks on the historical pilot. Only the explicit
+full-study command can launch the benchmark. Ordinary tests use synthetic
+inputs and simulated clock values. Measurements, timing records, output
+volumes and technical inspection figures stay local.
+
 ## Milestone 5 — Controlled 5% pilot
 
 Shaibu Hassan authorised one technical pilot with the predefined 5% input.
 All seven cells passed the technical checks. The [run record](docs/experiment_log.md)
 links the implementation revision and describes the local verification.
-See the [pilot guide](docs/pilot.md) for the procedure. Pilot review is pending.
-The other four noisy inputs remain restricted to integrity checks. The full
-experiment and runtime benchmark are disabled.
+See the [pilot guide](docs/pilot.md) for the procedure. Shaibu Hassan
+approved the pilot after AI-assisted technical, mathematical and visual
+review of the report and all six figures. The full study measures the
+5% condition afresh and checks it against this record.
 
 ## Milestone 4B — Evaluation metrics and mathematical verification
 
@@ -67,7 +77,7 @@ better GM–WM boundary fidelity. The plan distinguishes
 intensity errors at individual voxels from contrast errors at adjacent
 GM–WM pairs. All hypotheses are untested. The literature review continues.
 Revision 2 records the supervisor's decisions on numerical ties, fast NLM,
-future timing and the planned descriptive analysis.
+CPU timing and the planned descriptive analysis.
 
 ## Milestone 3A — Approved anatomical evaluation regions
 
@@ -192,7 +202,7 @@ configuration for any future approved run.
 repository root, a provisional seed of `42` and console logging settings.
 The defaults loader leaves global random state unchanged and creates no
 files. A separate [filter settings loader](src/mri_denoising/filter_config.py)
-reads the approved methods from `configs/experiment.yaml`. The future
+reads the approved methods from `configs/experiment.yaml`. The
 benchmark shuffle has its own approved seed of 42 in that file. Use a
 local generator for reproducible synthetic inputs.
 

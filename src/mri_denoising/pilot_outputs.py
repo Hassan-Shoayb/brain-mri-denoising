@@ -10,9 +10,9 @@ from .metrics import Measurements, results_json
 from .pilot import CELLS, LABEL
 
 
-def write_json(path: Path, **values):
+def write_json(path: Path, *, label=LABEL, **values):
     """Use revision 2 NA and infinity tokens. Reject overwriting or lossy reloads."""
-    text = results_json({"label": LABEL, **values})
+    text = results_json({"label": label, **values})
     with path.open("x", encoding="utf-8") as stream:
         stream.write(text + "\n")
     saved = json.loads(path.read_text(encoding="utf-8"))
@@ -147,7 +147,7 @@ def summarise(folder: Path, results: dict[str, Measurements]) -> dict:
     }
 
 
-def seal(folder: Path):
+def seal(folder: Path, *, label=LABEL):
     """Cover all artifacts except the checksum inventory itself."""
 
     def inventory():
@@ -157,6 +157,6 @@ def seal(folder: Path):
             if p.is_file() and p != folder / "checksums.json"
         }
 
-    saved = write_json(folder / "checksums.json", sha256=inventory())
+    saved = write_json(folder / "checksums.json", label=label, sha256=inventory())
     if saved["sha256"] != inventory():
         raise ValueError("Saved pilot output checksums disagree")

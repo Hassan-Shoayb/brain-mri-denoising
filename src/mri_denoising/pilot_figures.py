@@ -50,7 +50,7 @@ def _contact_map(reference, evaluated, pairs):
     return np.ma.masked_array(sums, mask=counts == 0)
 
 
-def _grid(number, title, subtitle, *, colour_bar=False):
+def _grid(number, title, subtitle, *, colour_bar=False, headings=HEADINGS, label=LABEL):
     """Lay out square panels at a common physical scale with a reserved header."""
     multi = number == 6
     rows, cols = (3, 8) if multi else (2, 4)
@@ -73,7 +73,7 @@ def _grid(number, title, subtitle, *, colour_bar=False):
     fig.text(
         1 - 0.32 / width,
         1 - 0.40 / height,
-        LABEL,
+        label,
         color="#17668A",
         size=11,
         weight="bold",
@@ -93,8 +93,8 @@ def _grid(number, title, subtitle, *, colour_bar=False):
         ax.set(xticks=[], yticks=[], facecolor="black")
         ax.spines[:].set_visible(False)
         if not multi or i < cols:
-            key = list(HEADINGS)[i]
-            caption = HEADINGS[key]
+            key = list(headings)[i]
+            caption = headings[key]
             if key != "reference":
                 caption = key + ("\n" if multi else "   ·   ") + caption
             elif multi:

@@ -6,7 +6,8 @@
 All numerical observations below use constructed arrays or hand-set
 scores. Shaibu Hassan approved this implementation following AI-assisted
 technical and mathematical review. The [configuration](../configs/experiment.yaml)
-permits only the separately authorised [5% pilot](pilot.md).
+retains the [5% pilot](pilot.md) gate. The [full experiment](full_experiment.md)
+requires a separate permission file and uses the same metric definitions.
 
 ## Reproduce the checks
 

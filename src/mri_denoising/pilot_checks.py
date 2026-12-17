@@ -113,6 +113,9 @@ def _direct_checks(reference, evaluated, regions, volume):
         "tissue_mse": verify(
             "tissue MSE", volume.primary.mse, np.square(residual[regions.combined])
         ),
+        "whole_mse": verify(
+            "whole-volume MSE", volume.secondary.mse, np.square(residual)
+        ),
         "boundary_mae": verify(
             "boundary MAE", volume.boundary_mae, np.abs(residual[regions.boundary])
         ),

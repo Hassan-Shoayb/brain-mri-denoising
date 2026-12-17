@@ -50,7 +50,11 @@ def verify_sources() -> dict[str, str]:
 
 def _load_role(role: str, folder: Path, records: dict, hashes: dict) -> Volume:
     """Bind the fixed pilot role to the original verified file before decoding."""
-    noise = _ROLES[role]
+    return load_source(_ROLES[role], folder, records, hashes)
+
+
+def load_source(noise, folder: Path, records: dict, hashes: dict) -> Volume:
+    """Bind a manifest entry to its verified path, digest and decoded volume."""
     name = brainweb.filename(noise)
     path = folder / name
     relative = path.relative_to(PROJECT_ROOT).as_posix()
@@ -61,16 +65,16 @@ def _load_role(role: str, folder: Path, records: dict, hashes: dict) -> Volume:
         or record["local_filename"] != relative
         or record["local_sha256"] != hashes[relative]
     ):
-        raise ValueError(f"Incorrect source assignment for {role}")
+        raise ValueError(f"Incorrect source assignment for {name}")
     # This loader independently checks every MINC plane's intensity scaling
     # and validates the expected affine, shape and discrete model counts.
     volume = brainweb.validate_file(path, noise, hashes[relative])
     if volume.dimensions != _DIMENSIONS:
-        raise ValueError(f"Incorrect MINC dimension order for {role}")
+        raise ValueError(f"Incorrect MINC dimension order for {name}")
     if noise is not None and (
         volume.data.dtype != np.float64 or not np.isfinite(volume.data).all()
     ):
-        raise ValueError(f"Expected finite float64 data for {role}")
+        raise ValueError(f"Expected finite float64 data for {name}")
     volume.data.setflags(write=False)
     return volume
 
