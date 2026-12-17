@@ -4,13 +4,14 @@
 
 Shaibu Hassan · Revision 2 · 17 December 2026
 
-**Supervisor-approved protocol. Experimental execution remains disabled.**
+**Revision 2 remains in force. Only the restricted 5% pilot is authorised.**
 The supervisor reviewed Milestone 3B, its matrix and configuration, and
 the tagged fast NLM source. The supervisor approved the Milestone 4A
 implementation and visually inspected and approved all five synthetic
-figures. Milestone 4B authorises metric implementation, numerical
-verification and comparison tests using synthetic inputs only. No BrainWeb
-filtering or performance measurement, pilot or timing run is authorised.
+figures. Shaibu Hassan approved Milestone 4B following AI-assisted
+technical and mathematical review. He authorised the [Milestone 5 pilot](pilot.md)
+only. Its seven 5% cells use the unchanged definitions below. Full
+experimental execution and timing runs remain disabled.
 
 [Revision 1](https://github.com/Hassan-Shoayb/brain-mri-denoising/blob/30e6865af85898dd4126f1eaed26b06b0d76db57/docs/experimental_protocol.md)
 records the original proposal. Revision 2 retains the same 35 cells and
@@ -350,9 +351,9 @@ populations from this design.
 
 ## Safeguards and software acceptance criteria
 
-Further implementation and experimental execution require separate
-authorisation after supervisor review. A future pilot may check correctness,
-numerical stability, memory and runtime only. Never use it to tune strengths, select
+Further implementation and the full experiment require separate authorisation
+after review. The restricted pilot checks integration, numerical stability,
+spatial integrity and reproducibility. Never use it to tune strengths, select
 favourable cells or exclude poor results. Record the Git revision, exact
 configuration, input checksums and environment for each authorised run.
 Keep the [experiment log](experiment_log.md) for actual authorised runs.
@@ -393,4 +394,4 @@ cutoffs in this protocol. The wider literature review continues.
 - Wang, Bovik, Sheikh and Simoncelli (2004). [Image quality assessment: From error visibility to structural similarity](https://doi.org/10.1109/TIP.2003.819861). *IEEE Transactions on Image Processing*, 13, 600–612.
 
 The design sets no threshold for declaring a hypothesis confirmed.
-No denoising pilot or performance evaluation has taken place.
+See the [experiment log](experiment_log.md) for actual execution records.

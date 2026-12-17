@@ -1,12 +1,19 @@
 # Noise Reduction and Grey–White Matter Boundary Preservation in Simulated Brain MRI: A Comparative Evaluation of Classical Denoising Methods
 
-**Research in progress — project foundation established. Experimental evaluation pending.**
+**Research in progress — restricted 5% technical pilot authorised. Full evaluation disabled.**
 
 **Researcher** — Shaibu Hassan ([Hassan-Shoayb](https://github.com/Hassan-Shoayb))
 
 This project asks whether better image-quality scores consistently coincide
 with better preservation of the boundary between grey matter (GM) and white
 matter (WM) in simulated brain MRI.
+
+## Milestone 5 — Controlled 5% pilot
+
+Shaibu Hassan authorised one technical pilot with the predefined 5% input.
+The [pilot guide](docs/pilot.md) describes the explicit command, verification
+checks and ignored outputs. The other four noisy inputs remain restricted
+to integrity checks. The full experiment and runtime benchmark are disabled.
 
 ## Milestone 4B — Evaluation metrics and mathematical verification
 
@@ -22,9 +29,9 @@ Run the focused checks after [installation](#install-the-foundation).
 uv run --locked pytest -q tests/test_metrics.py tests/test_metric_validation.py tests/test_ssim.py tests/test_comparisons.py
 ```
 
-Milestone 4B awaits supervisor review. Experimental execution remains
-disabled. No BrainWeb image has been filtered or scored, including the
-unfiltered controls. No pilot or runtime benchmark has been run.
+Shaibu Hassan approved Milestone 4B following AI-assisted technical and
+mathematical review. The ordinary test suite continues to use synthetic
+fixtures and cannot launch the pilot.
 
 ## Milestone 4A — Filter implementation and synthetic verification
 
@@ -207,7 +214,7 @@ rng = np.random.default_rng(settings.random_seed)
 | [data/](data/) | Data guide and local storage for originals and derivatives |
 | [notebooks/](notebooks/) and [experiments/](experiments/) | Reserved for future approved work |
 | [results/](results/) | Local figures and tables, excluded from Git |
-| [docs/](docs/) | [Research overview](docs/research_overview.md), [decision log](docs/decision_log.md) and [experiment template](docs/experiment_log.md) |
+| [docs/](docs/) | [Research overview](docs/research_overview.md), [decision log](docs/decision_log.md) and [experiment log](docs/experiment_log.md) |
 | [AGENTS.md](AGENTS.md) | Instructions for future Codex sessions |
 | [.gitignore](.gitignore) | Exclusions for data, outputs, secrets and local environments |
 

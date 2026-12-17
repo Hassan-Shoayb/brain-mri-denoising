@@ -1,13 +1,19 @@
-# Milestone 4B permits metric implementation and synthetic verification only.
+# Milestone 5 permits only the separate, explicitly invoked 5% pilot.
 protocol:
   revision: 2
   date: "2026-12-17"
   status: supervisor_approved
-  authorised_scope: metric_implementation_and_synthetic_numerical_and_comparison_checks
+  authorised_scope: controlled_5_percent_pilot_only
   execution_authorised: false
   primary_question: RQ2
   hypotheses: {H1: untested, H2: untested, H3: untested}
   software: {scipy: "1.17.1", scikit-image: "0.26.0", numpy: "2.4.6"}
+
+pilot:
+  authorised: true
+  noise_percent: 5
+  reference_noise_percent: 0
+  cells: [n05-U, n05-G1, n05-G2, n05-M1, n05-M2, n05-N1, n05-N2]
 
 dataset:
   source: BrainWeb

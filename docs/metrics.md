@@ -3,10 +3,10 @@
 **Milestone 4B · 17 December 2026 · Shaibu Hassan**
 
 [Protocol revision 2](experimental_protocol.md) defines the measurements.
-The [configuration](../configs/experiment.yaml) keeps experimental execution
-disabled. All numerical observations below use constructed arrays or
-hand-set scores. No BrainWeb control or filtered image has been scored.
-The software awaits supervisor review.
+All numerical observations below use constructed arrays or hand-set
+scores. Shaibu Hassan approved this implementation following AI-assisted
+technical and mathematical review. The [configuration](../configs/experiment.yaml)
+permits only the separately authorised [5% pilot](pilot.md).
 
 ## Reproduce the checks
 

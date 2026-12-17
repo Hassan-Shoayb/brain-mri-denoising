@@ -89,7 +89,7 @@ The proportion is undefined when no cells qualify.
 
 ## Current status
 
-Research in progress — project foundation established. Experimental evaluation pending.
+Research in progress — restricted 5% technical pilot authorised. Full evaluation disabled.
 
 The supervisor approved the foundation, [dataset validation](dataset_validation.md),
 [anatomical regions](anatomical_regions.md) and Milestone 3B
@@ -98,7 +98,8 @@ anatomical inspection figures have been reviewed. [Milestone 4A](filtering.md)
 is complete. The supervisor approved the filtering implementation and
 visually inspected and approved all five synthetic verification figures.
 
-Milestone 4B authorises [metric implementation and verification](metrics.md)
-using synthetic images and synthetic comparison records only. Experimental
-execution remains disabled. The literature review continues.
+Shaibu Hassan approved the [Milestone 4B metrics](metrics.md) following
+AI-assisted technical and mathematical review. He authorised only a
+[controlled pilot](pilot.md) at 5% noise. The study-wide experiment and
+benchmark remain disabled. The literature review continues.
 See the [decision log](decision_log.md) for the scope of each approval.

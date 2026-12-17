@@ -4,9 +4,10 @@
 
 The supervisor approved [protocol revision 2](experimental_protocol.md).
 This milestone implements seven configurations and checks their numerical
-behaviour on constructed arrays. Experimental execution remains disabled.
-No BrainWeb image went through a filter, and no research outcome or runtime
-was measured. All three hypotheses remain untested.
+behaviour on constructed arrays. Milestone 4A used no BrainWeb filtering,
+research measurements or timing runs. See the [Milestone 5 guide](pilot.md)
+for the subsequent limited pilot authorisation. All three hypotheses remain
+untested.
 
 ## Reproduce the checks
 
