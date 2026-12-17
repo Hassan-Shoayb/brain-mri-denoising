@@ -1,6 +1,6 @@
 # Noise Reduction and Grey–White Matter Boundary Preservation in Simulated Brain MRI: A Comparative Evaluation of Classical Denoising Methods
 
-**Research in progress — restricted 5% technical pilot authorised. Full evaluation disabled.**
+**Research in progress — 5% technical pilot completed. Full evaluation disabled.**
 
 **Researcher** — Shaibu Hassan ([Hassan-Shoayb](https://github.com/Hassan-Shoayb))
 
@@ -11,9 +11,11 @@ matter (WM) in simulated brain MRI.
 ## Milestone 5 — Controlled 5% pilot
 
 Shaibu Hassan authorised one technical pilot with the predefined 5% input.
-The [pilot guide](docs/pilot.md) describes the explicit command, verification
-checks and ignored outputs. The other four noisy inputs remain restricted
-to integrity checks. The full experiment and runtime benchmark are disabled.
+All seven cells passed the technical checks. The [run record](docs/experiment_log.md)
+links the implementation revision and describes the local verification.
+See the [pilot guide](docs/pilot.md) for the procedure. Pilot review is pending.
+The other four noisy inputs remain restricted to integrity checks. The full
+experiment and runtime benchmark are disabled.
 
 ## Milestone 4B — Evaluation metrics and mathematical verification
 

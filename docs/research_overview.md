@@ -89,7 +89,7 @@ The proportion is undefined when no cells qualify.
 
 ## Current status
 
-Research in progress — restricted 5% technical pilot authorised. Full evaluation disabled.
+Research in progress — 5% technical pilot completed. Full evaluation disabled.
 
 The supervisor approved the foundation, [dataset validation](dataset_validation.md),
 [anatomical regions](anatomical_regions.md) and Milestone 3B
@@ -100,6 +100,7 @@ visually inspected and approved all five synthetic verification figures.
 
 Shaibu Hassan approved the [Milestone 4B metrics](metrics.md) following
 AI-assisted technical and mathematical review. He authorised only a
-[controlled pilot](pilot.md) at 5% noise. The study-wide experiment and
-benchmark remain disabled. The literature review continues.
+[controlled pilot](pilot.md) at 5% noise. That [run](experiment_log.md)
+passed the technical checks and awaits review. The study-wide experiment
+and benchmark remain disabled. The literature review continues.
 See the [decision log](decision_log.md) for the scope of each approval.
