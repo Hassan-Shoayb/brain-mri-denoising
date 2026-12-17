@@ -8,6 +8,24 @@ This project asks whether better image-quality scores consistently coincide
 with better preservation of the boundary between grey matter (GM) and white
 matter (WM) in simulated brain MRI.
 
+## Milestone 4B — Evaluation metrics and mathematical verification
+
+The [metric guide](docs/metrics.md) explains the formulas, eligibility rules
+and independent synthetic checks. A single reference range applies across
+slices and configurations. Voxel errors count each eligible location once.
+Contrast errors count each distinct GM–WM contact once. Comparisons match
+each setting with its unchanged control at the same noise level.
+
+Run the focused checks after [installation](#install-the-foundation).
+
+```sh
+uv run --locked pytest -q tests/test_metrics.py tests/test_metric_validation.py tests/test_ssim.py tests/test_comparisons.py
+```
+
+Milestone 4B awaits supervisor review. Experimental execution remains
+disabled. No BrainWeb image has been filtered or scored, including the
+unfiltered controls. No pilot or runtime benchmark has been run.
+
 ## Milestone 4A — Filter implementation and synthetic verification
 
 The seven approved settings are implemented for independent 2D axial
@@ -22,10 +40,8 @@ uv run --locked python -m mri_denoising.nlm_checks
 uv run --locked python -m mri_denoising.filter_figures
 ```
 
-The five figures stay local in `results/figures/filters/`. Milestone 4A
-awaits supervisor review. Experimental execution remains disabled.
-No BrainWeb image has been filtered and no performance measures or
-runtime benchmarks have been run.
+The supervisor approved the technical implementation. Visual review of
+the five local figures in `results/figures/filters/` remains pending.
 
 ## Milestone 3B — Approved experimental protocol
 
@@ -184,7 +200,7 @@ rng = np.random.default_rng(settings.random_seed)
 
 | Path | Contents |
 | --- | --- |
-| [src/mri_denoising/](src/mri_denoising/) | Configuration, BrainWeb acquisition, volume checks, anatomical regions, filters and verification figures |
+| [src/mri_denoising/](src/mri_denoising/) | Configuration, BrainWeb acquisition, volume checks, anatomical regions, filters, metrics and paired comparisons |
 | [configs/](configs/) | Project defaults, archive checksums and the separate [experimental design](configs/experiment.yaml) |
 | [tests/](tests/) | Synthetic checks and opt-in tests for local BrainWeb data |
 | [data/](data/) | Data guide and local storage for originals and derivatives |

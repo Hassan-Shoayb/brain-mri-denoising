@@ -154,6 +154,7 @@ range. Categorical images use no smoothing.
 - The six noise conditions share one anatomy. Slices and contacts from
   this phantom are not independent patients. These checks provide no
   evidence of clinical performance or denoising effectiveness.
-- Research questions, future metrics, weighting of shared endpoints and
-  handling of slices with no eligible pairs in future analyses remain
-  subject to supervisor review. No performance measures are calculated here.
+- [Protocol revision 2](experimental_protocol.md) counts a shared endpoint
+  once for voxel errors and once per distinct contact for pair errors.
+  A slice with no contacts has undefined pair measurements and contributes
+  zero pairs to the volume total. See the [synthetic checks](metrics.md).

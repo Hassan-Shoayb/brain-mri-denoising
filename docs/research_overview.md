@@ -67,7 +67,7 @@ evaluation.
 | Peak signal-to-noise ratio (PSNR) and structural similarity (SSIM) | Reconstruction quality in combined GM and WM, with whole-image scores reported separately |
 | Boundary and non-interface mean absolute error | Intensity mismatch at distinct voxels in each region |
 | Boundary contrast error and signed bias | Magnitude and direction of the change in WM minus GM intensity across each direct contact relative to the reference |
-| CPU wall-clock time | Time required to filter the full volume, excluding evaluation and file operations |
+| CPU wall-clock time | Time required to filter the full volume, excluding file operations, configuration parsing, plotting and evaluation |
 
 The analysis pairs each filtered cell with its own noise-level control.
 A quality score increase alongside greater boundary contrast error would
@@ -94,7 +94,11 @@ Research in progress — project foundation established. Experimental evaluation
 The supervisor approved the foundation, [dataset validation](dataset_validation.md),
 [anatomical regions](anatomical_regions.md) and Milestone 3B
 [experimental protocol](experimental_protocol.md). All 13 dataset and
-anatomical inspection figures have been reviewed. Milestone 4A authorises
-[filter implementation and synthetic verification](filtering.md) only.
-Experimental execution remains disabled. The literature review continues.
+anatomical inspection figures have been reviewed. The supervisor approved
+the technical [Milestone 4A filter implementation](filtering.md). Visual
+review of the five synthetic figures remains pending.
+
+Milestone 4B authorises [metric implementation and verification](metrics.md)
+using synthetic images and synthetic comparison records only. Experimental
+execution remains disabled. The literature review continues.
 See the [decision log](decision_log.md) for the scope of each approval.

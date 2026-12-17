@@ -1,9 +1,9 @@
-# Milestone 4A permits filter implementation and synthetic verification only.
+# Milestone 4B permits metric implementation and synthetic verification only.
 protocol:
   revision: 2
   date: "2026-12-17"
   status: supervisor_approved
-  authorised_scope: filter_implementation_and_synthetic_verification
+  authorised_scope: metric_implementation_and_synthetic_numerical_and_comparison_checks
   execution_authorised: false
   primary_question: RQ2
   hypotheses: {H1: untested, H2: untested, H3: untested}
@@ -132,7 +132,7 @@ runtime:
     seed: 42
     shuffles: 1
   scope: cpu_wall_seconds_per_filtered_cell_full_volume
-  exclude: [loading, saving, plotting, metrics]
+  exclude: [loading, yaml_loading, configuration_parsing, saving, plotting, metrics]
   untimed_warmups: 1
   timed_repetitions: 3
   report: median

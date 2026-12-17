@@ -6,9 +6,11 @@ Shaibu Hassan · Revision 2 · 17 December 2026
 
 **Supervisor-approved protocol. Experimental execution remains disabled.**
 The supervisor reviewed Milestone 3B, its matrix and configuration, and
-the tagged fast NLM source. Milestone 4A authorises filter implementation
-and synthetic software verification only. No BrainWeb filtering, performance
-measurement, pilot or timing run is authorised.
+the tagged fast NLM source. The supervisor also approved the technical
+implementation of Milestone 4A. Visual review of its five synthetic figures
+is pending. Milestone 4B authorises metric implementation, numerical
+verification and comparison tests using synthetic inputs only. No BrainWeb
+filtering or performance measurement, pilot or timing run is authorised.
 
 [Revision 1](https://github.com/Hassan-Shoayb/brain-mri-denoising/blob/30e6865af85898dd4126f1eaed26b06b0d76db57/docs/experimental_protocol.md)
 records the original proposal. Revision 2 retains the same 35 cells and
@@ -260,9 +262,11 @@ input on each repetition. Plan one untimed full-volume warm-up and three
 timed full-volume repetitions. Measure elapsed wall-clock seconds with a
 monotonic high-resolution clock from the start of in-memory filtering
 through availability of all 181 output planes, including the slice loop.
-Exclude loading, saving, plotting and metric computation. Keep all three
-durations and report their median, the middle sorted value. Filtering time
-for U is NA.
+Exclude data loading, saving, plotting and metric computation. Load the YAML
+and parse the configuration before starting the timer. The current
+`filter_volume` call resolves its settings internally, so timing the entire
+call would include setup. Keep all three durations and report their median,
+the middle sorted value. Filtering time for U is NA.
 
 Record CPU, core count, memory, operating system, Python and dependency
 versions, actual worker and thread settings, power source and power mode,
@@ -344,7 +348,7 @@ dominant labels despite partial-volume mixtures. The in-plane definition
 misses between-slice contacts. Conclusions cannot extend to clinical
 populations from this design.
 
-## Safeguards and future acceptance criteria
+## Safeguards and software acceptance criteria
 
 Further implementation and experimental execution require separate
 authorisation after supervisor review. A future pilot may check correctness,
@@ -359,8 +363,9 @@ results and implications in the [decision log](decision_log.md). Update both
 specifications together and obtain review before the affected analysis.
 Record deviations and their handling alongside the affected run.
 
-Milestone 4A covers the filtering and isolation checks on synthetic inputs.
-The metric checks below remain requirements for future implementation.
+The [Milestone 4A filtering checks](filtering.md) and [Milestone 4B metric
+checks](metrics.md) use synthetic inputs to verify the criteria below.
+These checks provide no evidence of denoising performance on BrainWeb.
 
 | Check | Required outcome |
 | --- | --- |
