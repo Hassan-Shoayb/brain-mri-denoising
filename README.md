@@ -1,6 +1,6 @@
 # Noise Reduction and Grey–White Matter Boundary Preservation in Simulated Brain MRI: A Comparative Evaluation of Classical Denoising Methods
 
-**Research in progress — 35-cell evaluation and CPU benchmark authorised.**
+**Research in progress — 35-cell evaluation and CPU benchmark complete. Researcher review pending.**
 
 **Researcher** — Shaibu Hassan ([Hassan-Shoayb](https://github.com/Hassan-Shoayb))
 
@@ -10,6 +10,9 @@ matter (WM) in simulated brain MRI.
 
 ## Milestone 6 — Full experiment and controlled CPU timing
 
+The [full run](docs/experiment_log.md#full-run-verification) passed
+the technical checks. The 5% records reproduced the earlier pilot exactly.
+The Mac reported battery power and Low Power Mode at all benchmark samples.
 The [execution guide](docs/full_experiment.md) explains the separate
 [authorisation](configs/full_experiment.yaml), the unchanged revision 2
 design and the read-only checks on the historical pilot. Only the explicit
@@ -24,8 +27,8 @@ All seven cells passed the technical checks. The [run record](docs/experiment_lo
 links the implementation revision and describes the local verification.
 See the [pilot guide](docs/pilot.md) for the procedure. Shaibu Hassan
 approved the pilot after AI-assisted technical, mathematical and visual
-review of the report and all six figures. The full study measures the
-5% condition afresh and checks it against this record.
+review of the report and all six figures. The full study measured the
+5% condition afresh and checked it against this record.
 
 ## Milestone 4B — Evaluation metrics and mathematical verification
 

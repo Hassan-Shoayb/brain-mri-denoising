@@ -89,7 +89,7 @@ The proportion is undefined when no cells qualify.
 
 ## Current status
 
-Research in progress — 35-cell evaluation and CPU benchmark authorised.
+Research in progress — 35-cell evaluation and CPU benchmark complete. Researcher review pending.
 
 The supervisor approved the foundation, [dataset validation](dataset_validation.md),
 [anatomical regions](anatomical_regions.md) and Milestone 3B
@@ -104,5 +104,7 @@ AI-assisted technical and mathematical review. He subsequently approved the
 and visual review, including all six figures. His [Milestone 6 authorisation](full_experiment.md)
 covers the predefined 35 cells, controlled timing, verification and
 descriptive reporting. All five conditions retain the same settings
-despite prior exposure to the pilot results. The literature review continues.
+despite prior exposure to the pilot results. The [full run](experiment_log.md)
+passed technical verification. The original pilot and all full-study
+records remain separate. The literature review continues.
 See the [decision log](decision_log.md) for the scope of each approval.
