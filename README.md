@@ -1,12 +1,21 @@
 # Noise Reduction and Grey–White Matter Boundary Preservation in Simulated Brain MRI: A Comparative Evaluation of Classical Denoising Methods
 
-**Research in progress — 35-cell evaluation and CPU benchmark complete. Researcher review pending.**
+**Research in progress — Milestone 6 accepted. Milestone 7 descriptive analysis awaits researcher review.**
 
 **Researcher** — Shaibu Hassan ([Hassan-Shoayb](https://github.com/Hassan-Shoayb))
 
 This project asks whether better image-quality scores consistently coincide
 with better preservation of the boundary between grey matter (GM) and white
 matter (WM) in simulated brain MRI.
+
+## Milestone 7 — Descriptive analysis and scientific visualisation
+
+The [analysis guide](docs/results_analysis.md) describes how to reproduce
+the local tables and seven figures from the accepted full run. The command
+checks the source inventory before and after analysis. It reads the saved
+measurements and timings without running any filters or benchmarks.
+Ordinary tests use synthetic records. The numerical report, CSV files,
+PNGs and vector PDFs stay outside public Git tracking.
 
 ## Milestone 6 — Full experiment and controlled CPU timing
 

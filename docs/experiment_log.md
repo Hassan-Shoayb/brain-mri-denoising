@@ -62,7 +62,7 @@ and leave unmeasured values blank.
 | Local records | `results/full_experiment/full-20261217T175756Z-422eca98/` contains the [documented artifacts](full_experiment.md#local-records). The realised order, load samples, measurements, comparisons, discordance summaries, filtered volumes and five figures stay local. |
 | Reproduction | Follow the [execution guide](full_experiment.md) at the implementation commit. The command was `caffeinate -i uv run --locked python -m mri_denoising.full_experiment run-35`. |
 | Limitations | The Mac was on battery at launch despite the preference for AC. Battery power and Low Power Mode were reported before and after every filtered block. No global settings changed. System load, thermal conditions and library thread enforcement were outside direct control. One simulated anatomy. |
-| Status | Complete on the first run, no failed or omitted cell and no scientific protocol change. Researcher review pending. |
+| Status | Complete on the first run, no failed or omitted cell and no scientific protocol change. Shaibu Hassan accepted Milestone 6 on 20 December 2026 after AI-assisted technical, mathematical and visual review of the complete report and all five figures. The [subsequent analysis](results_analysis.md) reuses this run without adding experimental observations. |
 
 ### Full-run verification
 

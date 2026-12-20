@@ -89,7 +89,7 @@ The proportion is undefined when no cells qualify.
 
 ## Current status
 
-Research in progress — 35-cell evaluation and CPU benchmark complete. Researcher review pending.
+Research in progress — Milestone 6 accepted. Milestone 7 descriptive analysis awaits researcher review.
 
 The supervisor approved the foundation, [dataset validation](dataset_validation.md),
 [anatomical regions](anatomical_regions.md) and Milestone 3B
@@ -106,5 +106,13 @@ covers the predefined 35 cells, controlled timing, verification and
 descriptive reporting. All five conditions retain the same settings
 despite prior exposure to the pilot results. The [full run](experiment_log.md)
 passed technical verification. The original pilot and all full-study
-records remain separate. The literature review continues.
+records remain separate.
+
+Shaibu Hassan accepted Milestone 6 after AI-assisted technical,
+mathematical and visual review of the full report and five figures.
+[Milestone 7](results_analysis.md) describes that run, comparing each
+score and region separately. The primary question concerns same-noise
+changes in quality and boundary fidelity. Changes between two strengths
+of the same method address RQ3 separately. No new experiments or formal
+hypothesis decisions are authorised. The literature review continues.
 See the [decision log](decision_log.md) for the scope of each approval.
